@@ -1,13 +1,12 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:myportofolio_mobile/menu.dart';
-import 'package:myportofolio_mobile/project_form.dart';
 import 'package:myportofolio_mobile/education_form.dart';
+import 'package:myportofolio_mobile/experience_form.dart';
+import 'package:myportofolio_mobile/menu.dart';
 import 'package:myportofolio_mobile/screens/education_list_screen.dart';
+import 'package:myportofolio_mobile/screens/experience_list_screen.dart';
 import 'package:myportofolio_mobile/screens/login_screen.dart';
 import 'package:myportofolio_mobile/services/auth_state.dart';
 import 'package:provider/provider.dart';
-
-// TODO: Impor halaman ProjectFormPage jika sudah dibuat
 
 class LeftDrawer extends StatelessWidget {
   const LeftDrawer({super.key});
@@ -35,7 +34,7 @@ class LeftDrawer extends StatelessWidget {
                 ),
                 SizedBox(height: 10),
                 Text(
-                  'Explore personal projects and experiences!',
+                  'Explore personal experiences and education!',
                   style: TextStyle(fontSize: 15, color: Colors.white),
                 ),
               ],
@@ -49,36 +48,36 @@ class LeftDrawer extends StatelessWidget {
             onTap: () {
               Navigator.pushReplacement(
                 context,
-                MaterialPageRoute(builder: (context) => MyHomePage()),
+                MaterialPageRoute(builder: (context) => const MyHomePage()),
               );
             },
           ),
 
-          // Bagian 3: Menu navigasi ke halaman tambah proyek
+          // Bagian 3: Menu navigasi ke halaman daftar pengalaman
           ListTile(
-            leading: const Icon(Icons.add_circle_outline),
-            title: const Text('Add Project'),
+            leading: const Icon(Icons.work_outline),
+            title: const Text('Experience List'),
             onTap: () {
               Navigator.pushReplacement(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => const ProjectFormPage(),
+                  builder: (context) => const ExperienceListScreen(),
                 ),
               );
             },
           ),
 
-          // Bagian 4: Menu navigasi ke halaman tambah pendidikan
+          // Bagian 4: Menu navigasi ke halaman tambah pengalaman
           ListTile(
-            leading: const Icon(Icons.school_outlined),
-            title: const Text('Add Education'),
+            leading: const Icon(Icons.add_circle_outline),
+            title: const Text('Add Experience'),
             onTap: () async {
               final ok = await ensureLoggedIn(context);
               if (!ok || !context.mounted) return;
               Navigator.pushReplacement(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => const EducationFormPage(),
+                  builder: (context) => const ExperienceFormPage(),
                 ),
               );
             },
@@ -98,9 +97,25 @@ class LeftDrawer extends StatelessWidget {
             },
           ),
 
+          // Bagian 6: Menu navigasi ke halaman tambah pendidikan
+          ListTile(
+            leading: const Icon(Icons.school_outlined),
+            title: const Text('Add Education'),
+            onTap: () async {
+              final ok = await ensureLoggedIn(context);
+              if (!ok || !context.mounted) return;
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const EducationFormPage(),
+                ),
+              );
+            },
+          ),
+
           const Divider(),
 
-          // Bagian 6: Menu autentikasi (Login / Logout)
+          // Bagian 7: Menu autentikasi (Login / Logout)
           if (auth.isLoggedIn)
             ListTile(
               leading: const Icon(Icons.logout),

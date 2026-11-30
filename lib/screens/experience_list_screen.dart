@@ -42,9 +42,7 @@ class _ExperienceListScreenState extends State<ExperienceListScreen> {
           if (!ok || !context.mounted) return;
           final created = await Navigator.push<bool>(
             context,
-            MaterialPageRoute(
-              builder: (context) => const ExperienceFormPage(),
-            ),
+            MaterialPageRoute(builder: (context) => const ExperienceFormPage()),
           );
           if (created == true && mounted) {
             await _reload();

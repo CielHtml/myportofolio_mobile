@@ -25,9 +25,7 @@ class _ExperienceDetailScreenState extends State<ExperienceDetailScreen> {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Hapus Pengalaman'),
-        content: Text(
-          'Yakin ingin menghapus "${widget.experience.title}"?',
-        ),
+        content: Text('Yakin ingin menghapus "${widget.experience.title}"?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -51,9 +49,9 @@ class _ExperienceDetailScreenState extends State<ExperienceDetailScreen> {
 
     try {
       await context.read<ApiClient>().deleteExperience(
-            experienceId,
-            token: token,
-          );
+        experienceId,
+        token: token,
+      );
       if (!mounted) return;
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
@@ -142,9 +140,8 @@ class _ExperienceDetailScreenState extends State<ExperienceDetailScreen> {
             ],
             Text(
               experience.title,
-              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+              style: Theme.of(context).textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
             Wrap(
@@ -184,9 +181,8 @@ class _ExperienceDetailScreenState extends State<ExperienceDetailScreen> {
             const Divider(height: 24),
             Text(
               'Deskripsi',
-              style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+              style: Theme.of(context).textTheme.titleSmall
+                  ?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
             Text(experience.description),

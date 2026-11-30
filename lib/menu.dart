@@ -1,9 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:myportofolio_mobile/widgets/left_drawer.dart';
-import 'package:myportofolio_mobile/project_form.dart';
 import 'package:myportofolio_mobile/education_form.dart';
+import 'package:myportofolio_mobile/experience_form.dart';
+import 'package:myportofolio_mobile/screens/experience_list_screen.dart';
 import 'package:myportofolio_mobile/screens/login_screen.dart';
 import 'package:myportofolio_mobile/services/auth_state.dart';
+import 'package:myportofolio_mobile/widgets/left_drawer.dart';
 import 'package:provider/provider.dart';
 
 class MyHomePage extends StatelessWidget {
@@ -18,8 +19,8 @@ class MyHomePage extends StatelessWidget {
     final auth = context.watch<AuthState>();
 
     final List<ItemHomepage> items = [
-      ItemHomepage("Lihat Proyek", Icons.folder, Colors.blue),
-      ItemHomepage("Tambah Proyek", Icons.add_circle, Colors.green),
+      ItemHomepage("Lihat Pengalaman", Icons.work, Colors.blue),
+      ItemHomepage("Tambah Pengalaman", Icons.add_circle, Colors.green),
       ItemHomepage("Tambah Pendidikan", Icons.school, Colors.teal),
       auth.isLoggedIn
           ? ItemHomepage("Logout", Icons.logout, Colors.red)
@@ -124,31 +125,6 @@ class InfoCard extends StatelessWidget {
   }
 }
 
-// @override
-//   Widget build(BuildContext context) {
-//     return LayoutBuilder(
-//       builder: (BuildContext context, BoxConstraints constraint) {
-//         if (constraint.maxWidth <= 600) {
-//           return Column(
-//             children: [
-//               Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
-//               const SizedBox(height: 8.0),
-//               Text(content),
-//             ],
-//           );
-//         } else {
-//           return Row(
-//             children: [
-//               Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
-//               const SizedBox(width: 8.0),
-//               Text(content),
-//             ],
-//           );
-//         }
-//       },
-//     );
-//   }
-
 class ItemHomepage {
   final String name;
   final IconData icon;
@@ -181,10 +157,21 @@ class ItemCard extends StatelessWidget {
             );
 
           // Navigate ke halaman yang sesuai
-          if (item.name == "Tambah Proyek") {
+          if (item.name == "Lihat Pengalaman") {
             Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => const ProjectFormPage()),
+              MaterialPageRoute(
+                builder: (context) => const ExperienceListScreen(),
+              ),
+            );
+          } else if (item.name == "Tambah Pengalaman") {
+            final ok = await ensureLoggedIn(context);
+            if (!ok || !context.mounted) return;
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const ExperienceFormPage(),
+              ),
             );
           } else if (item.name == "Tambah Pendidikan") {
             final ok = await ensureLoggedIn(context);
