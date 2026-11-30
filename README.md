@@ -51,3 +51,15 @@ Pada tugas kali ini, saya menggunakan bantuan AI Gemini 4 Hydrogen untuk membant
 
 AI Disclosure:
 Saya menggunakan AI Gemini 4 Hydrogen untuk membantu menjelaskan konsep konsep flutter sehingga saya bisa menjawab pertanyaan pertanyaan yang ada di pertanyaan reflektif. Sisanya saya hanya meniru apa yang ada di tutorial dan menerapkannya ke modul baru
+
+### Tugas 9
+1. Karena dengan JsonSerializable langsung menghasilkan objek dart yang bertipe aman. Sedangkan @JsonKey(includeToJson: false) menandai field yang hanya dibaca dari server. Ini mencegah kesalahan casting type karena Map mentah bertipe dynamic. Sehingga jika ada int terbaca sebagai String akan terjadi error.
+
+2. Karena build bisa dikerjakan berkali kali sedangkan init state hanya dilakukan di awal. Jika future diletakkan di dalam build ia akan terus menerus mereset datanya. dan sebaiknya menggunakan ApiException daripada null karena null bisa berarti gagal atau data memang kosong(ambigu).
+
+3. Session Autenthication bergantung pada cookie yang dikelola browser sedangkan Token Authenthication ditambahkan manual di setiap request. Kita menggunakan token authenthication untuk mobile karena aplikasi Flutter bukan browser. Ia tidak punya cookie jar dan alur CSRF bawaan, sehingga session + CSRF jadi merepotkan. Token cukup disimpan (misalnya di flutter_secure_storage) dan dikirim di header. Sedangkan Session Auth tetap diaktifkan karena web portofolio masih bergantung dengan cookie.
+
+4. Build memastikan bahwa kode kita sudah bagus, rapi, dan tidak error. Sedangkan Build Apk berjalan setelah build lolos. Ia menyiapkan java dan flutter, menjalankan flutter pub get, menghasilkan kode (build_runner), lalu flutter build apk --release, dan biasanya mengunggah APK sebagai artifact agar bisa diunduh. Tugasnya adalah memastikan aplikasi benar-benar dapat dibangun menjadi APK yang bisa dipasang. .g.dart diletakkan di gitignore karena itu adalah hasil generate yang bisa menimbulkan konflik git. CI tidak membutuhkan berkas itu di repo, CI menjalankan dart run build_runner build --delete-conflicting-outputs sebelum flutter analyze, flutter test, dan flutter build apk, sehingga berkas dibuat ulang dari sumber yang pasti terbaru.
+
+AI Disclosure:
+Seperti biasa saya menggunaka AI Gemini 4 Hydrogen untuk membantu menjawab dan menjelaskan pertanyaan refleksi(karena saya hanya mengikuti tutorial, kurang mengerti teknisnya). Dan untuk beberapa bagian seperti mendebug pesan error ketika melakukan run flutter atau ketika data tidak muncul.
